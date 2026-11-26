@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Tenant Dashboard</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        Logout
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h2>Welcome, {{ userName }}!</h2>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>My Property</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      View your property details.
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Rent Payments</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      View rent dues and payment history.
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Receipts</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      View your rent payment receipts.
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

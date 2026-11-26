@@ -1,0 +1,251 @@
+.receipt-section {
+  margin: 12px;
+}
+
+.user-info {
+  .role {
+    font-size: 12px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+
+  .last-checked {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--ion-color-medium);
+  }
+}
+
+/* ===== Reports cards (icon + title + description) ===== */
+.report-card {
+  margin: 10px 0;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+
+  ion-card-header {
+    padding-bottom: 4px;
+  }
+
+  ion-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .report-icon {
+    font-size: 20px;
+  }
+
+  ion-card-content {
+    font-size: 13px;
+    color: var(--ion-color-medium);
+  }
+}
+
+/* ===== Receipt / Outstanding card ===== */
+.receipt-card {
+  background: var(--ion-card-background, #fff);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.receipt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  cursor: pointer;
+
+  .receipt-main {
+    flex: 1;
+
+    .line {
+      margin: 3px 0;
+      font-size: 14px;
+
+      &.sub {
+        font-size: 12px;
+        color: var(--ion-color-medium);
+      }
+    }
+
+    .lbl {
+      color: var(--ion-color-medium);
+      margin-right: 4px;
+    }
+
+    .amount {
+      color: var(--ion-color-success);
+    }
+  }
+}
+
+.arrow-btn {
+  background: var(--ion-color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 14px;
+  cursor: pointer;
+
+  &.small {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+}
+
+.receipt-details {
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+  padding: 10px 14px 14px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 13px;
+
+  .d-label {
+    color: var(--ion-color-medium);
+  }
+
+  .d-value {
+    text-align: right;
+    word-break: break-word;
+  }
+}
+
+/* ===== New receipts table ===== */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--ion-card-background, #fff);
+
+  th,
+  td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  }
+
+  th {
+    background: var(--ion-color-primary);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .num {
+    text-align: right;
+  }
+
+  .main-row {
+    cursor: pointer;
+  }
+
+  .arrow-cell {
+    width: 40px;
+    text-align: center;
+  }
+
+  .detail-row-tr td {
+    background: rgba(128, 128, 128, 0.08);
+  }
+}
+
+/* ===== Outstanding report table ===== */
+.report-body {
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+  padding: 8px;
+}
+
+.loading-container {
+  text-align: center;
+  padding: 16px;
+  color: var(--ion-color-medium);
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.report-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  font-size: 12px;
+
+  th,
+  td {
+    padding: 8px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  }
+
+  th {
+    background: var(--ion-color-primary);
+    color: #fff;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+  }
+
+  .amount {
+    text-align: right;
+  }
+
+  tfoot td {
+    font-weight: 700;
+    background: rgba(128, 128, 128, 0.12);
+  }
+
+  .total-label {
+    text-align: right;
+  }
+}
+
+.no-records {
+  text-align: center;
+  padding: 16px;
+  color: var(--ion-color-medium);
+}
+
+.empty,
+.load-error {
+  padding: 12px;
+  font-size: 13px;
+  color: var(--ion-color-medium);
+}
+
+.load-error {
+  color: var(--ion-color-danger);
+}
+
+.test-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

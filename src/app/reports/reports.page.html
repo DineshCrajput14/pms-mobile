@@ -1,0 +1,76 @@
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ reportTitle }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading report...</p>
+  </div>
+
+  <ion-card *ngIf="errorMessage">
+    <ion-card-content>{{ errorMessage }}</ion-card-content>
+  </ion-card>
+
+  <div *ngIf="!isLoading && !errorMessage && reportData.length > 0"
+       class="table-container">
+
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Reg. No</th>
+          <th>Tenant Name</th>
+          <th>Property</th>
+          <th>Building/Block</th>
+          <th>Unit</th>
+          <th>Floor</th>
+          <th>Opening Amt</th>
+          <th>Due Amount</th>
+          <th>Rcpt Amount</th>
+          <th>Balance Amount</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of reportData; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ item.regNo }}</td>
+          <td>{{ item.tenantName }}</td>
+          <td>{{ item.propertyName }}</td>
+          <td>{{ item.buildingName }}</td>
+          <td>{{ item.unitNo }}</td>
+          <td>{{ item.floorName }}</td>
+          <td class="amount">{{ item.openingAmount | number:'1.2-2' }}</td>
+          <td class="amount">{{ item.dueAmount | number:'1.2-2' }}</td>
+          <td class="amount">{{ item.rcptAmount | number:'1.2-2' }}</td>
+          <td class="amount">{{ item.balanceAmount | number:'1.2-2' }}</td>
+        </tr>
+      </tbody>
+
+      <tfoot>
+        <tr>
+          <td colspan="7" class="total-label">Total</td>
+          <td class="amount">{{ getTotal('openingAmount') | number:'1.2-2' }}</td>
+          <td class="amount">{{ getTotal('dueAmount') | number:'1.2-2' }}</td>
+          <td class="amount">{{ getTotal('rcptAmount') | number:'1.2-2' }}</td>
+          <td class="amount">{{ getTotal('balanceAmount') | number:'1.2-2' }}</td>
+        </tr>
+      </tfoot>
+    </table>
+
+  </div>
+
+  <p class="no-records"
+     *ngIf="!isLoading && !errorMessage && reportData.length === 0">
+    No records found.
+  </p>
+
+</ion-content>

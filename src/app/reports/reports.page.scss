@@ -1,0 +1,46 @@
+
+.loading-container,
+.no-records {
+  text-align: center;
+  padding: 25px;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.report-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.report-table th,
+.report-table td {
+  border: 1px solid #cccccc;
+  padding: 7px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.report-table th {
+  background: #e8e8e8;
+  color: #222;
+  font-weight: 600;
+}
+
+.report-table .amount {
+  text-align: right;
+}
+
+.report-table tfoot {
+  background: #0878c9;
+  color: white;
+  font-weight: bold;
+}
+
+.report-table tfoot .total-label {
+  text-align: right;
+}

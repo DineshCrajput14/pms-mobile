@@ -1,0 +1,218 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Dashboard</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">Logout</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- ===== USER INFO ===== -->
+  <div class="receipt-section user-info">
+    <div><b>{{ userName }}</b></div>
+    <div class="role">{{ userRole }}</div>
+  </div>
+
+  <!-- ===== REPORTS (card dabane par full page khulta hai) ===== -->
+  <div class="receipt-section">
+    <div class="section-title">Reports</div>
+
+    <ion-card class="report-card" *ngFor="let rep of reports" button (click)="openReport(rep.code)">
+      <ion-card-header>
+        <ion-card-title>
+          <span class="report-icon">{{ rep.icon }}</span>
+          {{ rep.title }}
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>{{ rep.desc }}</ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- ===== OUTSTANDING REPORT (dashboard ke andar, ▼ / ▲) ===== -->
+  <div class="receipt-section">
+
+    <div class="receipt-card">
+
+      <div class="receipt-head" (click)="toggleOutstanding()">
+        <div class="receipt-main">
+          <div class="line"><b>{{ outstandingTitle }}</b></div>
+          <div class="line sub" *ngIf="outstandingLoaded">
+            {{ outstandingData.length }} records |
+            Balance: <b class="amount">{{ getTotal('balanceAmount') | number:'1.2-2' }}</b>
+          </div>
+        </div>
+
+        <button type="button" class="arrow-btn" (click)="toggleOutstanding(); $event.stopPropagation()">
+          {{ outstandingOpen ? '▲' : '▼' }}
+        </button>
+      </div>
+
+      <div class="report-body" *ngIf="outstandingOpen">
+
+        <div *ngIf="outstandingLoading" class="loading-container">
+          <ion-spinner name="crescent"></ion-spinner>
+          <p>Loading report...</p>
+        </div>
+
+        <ion-card *ngIf="outstandingError">
+          <ion-card-content>
+            {{ outstandingError }}
+            <ion-button size="small" fill="outline" (click)="loadOutstanding()">Retry</ion-button>
+          </ion-card-content>
+        </ion-card>
+
+        <div *ngIf="!outstandingLoading && !outstandingError && outstandingData.length > 0"
+             class="table-container">
+
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>S.No</th>
+                <th>Reg. No</th>
+                <th>Tenant Name</th>
+                <th>Property</th>
+                <th>Building/Block</th>
+                <th>Unit</th>
+                <th>Floor</th>
+                <th>Opening Amt</th>
+                <th>Due Amount</th>
+                <th>Rcpt Amount</th>
+                <th>Balance Amount</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let item of outstandingData; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ item.regNo }}</td>
+                <td>{{ item.tenantName }}</td>
+                <td>{{ item.propertyName }}</td>
+                <td>{{ item.buildingName }}</td>
+                <td>{{ item.unitNo }}</td>
+                <td>{{ item.floorName }}</td>
+                <td class="amount">{{ item.openingAmount | number:'1.2-2' }}</td>
+                <td class="amount">{{ item.dueAmount | number:'1.2-2' }}</td>
+                <td class="amount">{{ item.rcptAmount | number:'1.2-2' }}</td>
+                <td class="amount">{{ item.balanceAmount | number:'1.2-2' }}</td>
+              </tr>
+            </tbody>
+
+            <tfoot>
+              <tr>
+                <td colspan="7" class="total-label">Total</td>
+                <td class="amount">{{ getTotal('openingAmount') | number:'1.2-2' }}</td>
+                <td class="amount">{{ getTotal('dueAmount') | number:'1.2-2' }}</td>
+                <td class="amount">{{ getTotal('rcptAmount') | number:'1.2-2' }}</td>
+                <td class="amount">{{ getTotal('balanceAmount') | number:'1.2-2' }}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <p class="no-records"
+           *ngIf="!outstandingLoading && !outstandingError && outstandingLoaded && outstandingData.length === 0">
+          No records found.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CURRENT RECEIPT ===== -->
+  <div class="receipt-section">
+
+    <div class="section-title">
+      Current Receipt
+      <span class="last-checked" *ngIf="lastChecked">
+        Updated: {{ lastChecked | date:'shortTime' }}
+      </span>
+    </div>
+
+    <div class="load-error" *ngIf="loadError">
+      Receipts load nahi ho paaye. Endpoint / internet check karo.
+    </div>
+
+    <div class="receipt-card" *ngIf="latestReceipt as r">
+
+      <div class="receipt-head" (click)="toggle(r)">
+        <div class="receipt-main">
+          <div class="line"><span class="lbl">Receipt No:</span> <b>{{ getReceiptNo(r) }}</b></div>
+          <div class="line"><span class="lbl">Name:</span> {{ getName(r) }}</div>
+          <div class="line"><span class="lbl">Amount:</span> <b class="amount">{{ formatAmount(r) }}</b></div>
+        </div>
+
+        <button type="button" class="arrow-btn" (click)="toggle(r); $event.stopPropagation()">
+          {{ isExpanded(r) ? '▲' : '▼' }}
+        </button>
+      </div>
+
+      <div class="receipt-details" *ngIf="isExpanded(r)">
+        <div class="detail-row" *ngFor="let d of detailEntries(r)">
+          <span class="d-label">{{ d.label }}</span>
+          <span class="d-value">{{ d.value }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty" *ngIf="!latestReceipt && !loadError">Koi receipt nahi mili.</div>
+  </div>
+
+  <!-- ===== NAYE RECEIPTS (TABLE) ===== -->
+  <div class="receipt-section">
+
+    <div class="section-title">New Receipts </div>
+
+    <div class="empty" *ngIf="recentReceipts.length === 0">
+      
+    </div>
+
+    <div class="table-wrap" *ngIf="recentReceipts.length > 0">
+      <table class="receipt-table">
+        <thead>
+          <tr>
+            <th>Receipt No</th>
+            <th>Name</th>
+            <th class="num">Amount</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <ng-container *ngFor="let r of recentReceipts; trackBy: trackById">
+
+            <tr class="main-row" (click)="toggle(r)">
+              <td><b>{{ getReceiptNo(r) }}</b></td>
+              <td>{{ getName(r) }}</td>
+              <td class="num">{{ formatAmount(r) }}</td>
+              <td class="arrow-cell">
+                <button type="button" class="arrow-btn small" (click)="toggle(r); $event.stopPropagation()">
+                  {{ isExpanded(r) ? '▲' : '▼' }}
+                </button>
+              </td>
+            </tr>
+
+            <tr class="detail-row-tr" *ngIf="isExpanded(r)">
+              <td colspan="4">
+                <div class="detail-row" *ngFor="let d of detailEntries(r)">
+                  <span class="d-label">{{ d.label }}</span>
+                  <span class="d-value">{{ d.value }}</span>
+                </div>
+              </td>
+            </tr>
+
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== TEST BUTTONS (kaam hone ke baad hata sakte ho) ===== -->
+  <div class="receipt-section test-buttons">
+    <ion-button size="small" (click)="testAlert()">Test Alert</ion-button>
+    <ion-button size="small" (click)="testNotification()">Test Notification</ion-button>
+    <ion-button size="small" (click)="testLatestReceipt()">Latest Receipt</ion-button>
+    <ion-button size="small" (click)="testReceiptAPI()">API Check</ion-button>
+  </div>
+
+</ion-content>
